@@ -48,7 +48,7 @@ I'm using a variation of this on my site.  On a users first visit the tweets are
     if ($('#'+ twDiv).length) {
 	    if (!(sessionStorage.tweets)) {
 		    var config8 = {
-		    "id": '730398457983324160',
+		    "id": '345170787868762112',
 		    "maxTweets": 20,
 		    "dataOnly": true,
 		    "customCallback": populateTpl
@@ -63,10 +63,8 @@ I'm using a variation of this on my site.  On a users first visit the tweets are
     function populateTpl(tweets, flag){
 	//console.log(tweets);
       var element = document.getElementById(twDiv);
-      var html = '<h4>Recent Tweets</h4>';
-      html+= '<ul>';
-      html+= '<li><div class="tweet-img"><img src="http://pbs.twimg.com/profile_images/529830747033436161/I_CI50iP_bigger.jpeg" /></div></li>';
-      //
+      var html+= '<ul>';
+      
       if ((flag) && (sessionStorage.twCnt))	{
   	    var i = parseInt(sessionStorage.twCnt);
       }
@@ -74,6 +72,7 @@ I'm using a variation of this on my site.  On a users first visit the tweets are
   
 	    var num = 4;  //number to iterate/show on page
 	    var lngth = tweets.length -1;
+
 	    for (var count = 0; count < num; count++) {
 		    var tweetObject = tweets[i];
 		    html += '<li>'
@@ -89,8 +88,11 @@ I'm using a variation of this on my site.  On a users first visit the tweets are
 	
       html += '</ul>';
       element.innerHTML = html;
+
       sessionStorage.twCnt = i;
+
       $('#'+ twDiv).css('display', 'block');
+
       if (!(flag))	{
   	    sessionStorage.tweets = JSON.stringify(tweets);
 	    //console.log("wrote twitter data");
