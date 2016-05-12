@@ -41,3 +41,58 @@ Modified from Advanced Example #3
 	//console.log("wrote twitter data");
     }
     }
+
+I'm using a variation of this on my site.  On a users first visit the tweets are fetched and saved in session storage.  I check if the tweets div exists on the page (no need to run the script if not).  If true, then I check for it in local storage first, if not then fetch from twitter.  This will be the only time the user has to fetch the data from twitter during their session.  I also set the number of tweets to show per page.  It saves the last iteration and then starts at the next tweet on a new page load.
+
+    var twDiv = tweets;  //or whatever your div id is
+    if ($('#'+ twDiv).length) {
+	    if (!(sessionStorage.tweets)) {
+		    var config8 = {
+		    "id": '730398457983324160',
+		    "maxTweets": 20,
+		    "dataOnly": true,
+		    "customCallback": populateTpl
+		    };
+
+		twitterFetcher.fetch(config8);
+	    }
+
+	    else {populateTpl(JSON.parse(sessionStorage.tweets), true)}
+        }
+
+    function populateTpl(tweets, flag){
+	//console.log(tweets);
+      var element = document.getElementById(twDiv);
+      var html = '<h4>Recent Tweets</h4>';
+      html+= '<ul>';
+      html+= '<li><div class="tweet-img"><img src="http://pbs.twimg.com/profile_images/529830747033436161/I_CI50iP_bigger.jpeg" /></div></li>';
+      //
+      if ((flag) && (sessionStorage.twCnt))	{
+  	    var i = parseInt(sessionStorage.twCnt);
+      }
+      else {var i = 0;}
+  
+	    var num = 4;  //number to iterate/show on page
+	    var lngth = tweets.length -1;
+	    for (var count = 0; count < num; count++) {
+		    var tweetObject = tweets[i];
+		    html += '<li>'
+		    + (tweetObject.image ? '<div class="tweet-img"><img src="'+tweetObject.image+'" /></div>' : '')
+		    + '<p class="tweet-content">' + tweetObject.tweet + '</p>'
+		    + '<p class="tweet-infos">Posted on the ' + tweetObject.time + ', by ' + tweetObject.author + '</p>'
+		    + '<p class="tweet-link"><a href="' + tweetObject.permalinkURL + '" target="_blank">Link</a></p>'
+		    + '</li>';
+
+		    if (i == lngth) {i = 0;}
+		    else {i++;}
+	    }
+	
+      html += '</ul>';
+      element.innerHTML = html;
+      sessionStorage.twCnt = i;
+      $('#'+ twDiv).css('display', 'block');
+      if (!(flag))	{
+  	    sessionStorage.tweets = JSON.stringify(tweets);
+	    //console.log("wrote twitter data");
+      }
+    }
