@@ -44,8 +44,8 @@ Modified from Advanced Example #3
 
 I'm using a variation of this on my site.  On a users first visit the tweets are fetched and saved in session storage.  I check if the tweets div exists on the page (no need to run the script if not).  If true, then I check for it in local storage first, if not then fetch from twitter.  This will be the only time the user has to fetch the data from twitter during their session.  I also set the number of tweets to show per page.  It saves the last iteration and then starts at the next tweet on a new page load.
 
-    var twDiv = tweets;  //or whatever your div id is
-    if ($('#'+ twDiv).length) {
+    var twDiv = document.getElementById('tweets');  //your tweet id
+    if ($(twDiv).length) {
 	    if (!(sessionStorage.tweets)) {
 		    var config8 = {
 		    "id": '345170787868762112',
@@ -91,7 +91,7 @@ I'm using a variation of this on my site.  On a users first visit the tweets are
 
       sessionStorage.twCnt = i;
 
-      $('#'+ twDiv).css('display', 'block');
+      $(twDiv).css('display', 'block');
 
       if (!(flag))	{
   	    sessionStorage.tweets = JSON.stringify(tweets);
